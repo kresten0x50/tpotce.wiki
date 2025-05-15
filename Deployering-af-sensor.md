@@ -11,7 +11,7 @@ T-Pot kan deployeres på både fysiske såvel som virtuelle maskiner.
 
 T-Pot kræver...
 - en IPv4 addresse via DHCP eller statisk tildelt.
-- en ikke-proxy'et internetforbindelse (til management og opdateringer).
+- en ikke-proxy'et internetforbindelse (til management og opdateringer).   
 ... for kunne drives sikkert af KommuneCERT.
 
 ## Netværk
