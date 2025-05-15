@@ -1,2 +1,0 @@
-***
-KommuneCERT 2025
