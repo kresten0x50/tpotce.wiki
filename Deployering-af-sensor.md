@@ -1,0 +1,34 @@
+## Hardware
+| T-Pot Type | RAM  | Storage   |
+| :--------- | :--- | :-------- |
+| Sensor     | 8GB  | 128GB SSD | 
+
+T-Pot kan deployeres på både fysiske såvel som virtuelle maskiner.
+
+T-Pot kræver...
+- en IPv4 addresse via DHCP eller statisk tildelt.
+- en ikke-proxy'et internet forbindelse (til management og opdateringer).
+... for sikkert at kunne drives af KommuneCERT.
+
+## Netværk
+Udover det, der skal benyttes til OS'et f.eks. for at få en DHCP lease, DNS ol. er der brug for at maskinen kan lave følgende indgående / udgående forbindelser: 
+
+| Port                                                                                                                                  | Protokol | Retning | Beskrivelse                                                                                         |
+| :------------------------------------------------------------------------------------------------------------------------------------ | :------- | :-------- | :-------------------------------------------------------------------------------------------------- |
+| 80, 443                                                                                                                               | tcp      | udgående  | T-Pot Management: Install, Updates, Logs (i.e. OS, GitHub, DockerHub, Sicherheitstacho, etc.        |
+| 64295                                                                                                                                 | tcp      | indgående  | T-Pot Management: Access to SSH                                                                     |
+| 22, 23                                                                                                                                | tcp      | indgående  | Honeypot: Cowrie                                                                                    |
+| 21, 42, 135, 443, 445, 1433, 1723, 1883, 3306, 8081                                                                                   | tcp      | indgående  | Honeypot: Dionaea                                                                                   |
+| 69                                                                                                                                    | udp      | indgående  | Honeypot: Dionaea                                                                                   |
+| 80, 443                                                                                                                               | tcp      | indgående  | Honeypot: H0neytr4p                                                                                 |
+| 21, 22, 23, 25, 80, 110, 143, 443, 993, 995, 1080, 3389, 5432, 5900                                                                         | tcp      | indgående  | Honeypot: Heralding                                                                                 |
+| 5060                                                                                                                                  | tcp/udp  | indgående  | Honeypot: SentryPeer                                                                                |
+| 80                                                                                                                                    | tcp      | indgående  | Honeypot: Snare (Tanner)                                                                            |
+| 8090                                                                                                                                  | tcp      | indgående  | Honeypot: Wordpot                                                                                   |
+
+(Det er muligt, at der senere vil komme flere services på efterhånden som vi bliver klogere...)
+
+## Adgang(e)
+Der skal oprettes en ssh-bruger med sudo-rettighed og brugernavn / kode skal oplyses sikkert til KommuneCERT. Denne bruger benyttes til installation og administration af systemet (efter opsætning af systemet benyttes kun certifikatbaserede ssh-forbindelser). 
+
+KommuneCERT skal kunne nå ssh-porten fra ip-adressen [INDSÆT EKSTERN HIVEIP HER].
