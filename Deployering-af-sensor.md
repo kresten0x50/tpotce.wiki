@@ -1,14 +1,16 @@
+KommuneCERTs offentlige honeypotnetværk er baseret på [T-Pot projektet](https://github.com/telekom-security/tpotce).
+
 ## Hardware
+T-Pot kan deployeres på både fysiske såvel som virtuelle maskiner.
+
 | T-Pot Type | RAM  | Storage   |
 | :--------- | :--- | :-------- |
 | Sensor     | 8GB  | 128GB SSD | 
 
-T-Pot kan deployeres på både fysiske såvel som virtuelle maskiner.
-
 T-Pot kræver...
 - en IPv4 addresse via DHCP eller statisk tildelt.
-- en ikke-proxy'et internet forbindelse (til management og opdateringer).
-... for sikkert at kunne drives af KommuneCERT.
+- en ikke-proxy'et internetforbindelse (til management og opdateringer).
+... for kunne drives sikkert af KommuneCERT.
 
 ## Netværk
 Udover det, der skal benyttes til OS'et f.eks. for at få en DHCP lease, DNS ol. er der brug for at maskinen kan lave følgende indgående / udgående forbindelser: 
