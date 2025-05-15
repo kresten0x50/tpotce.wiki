@@ -1,5 +1,7 @@
 KommuneCERTs offentlige honeypotnetværk er baseret på [T-Pot projektet](https://github.com/telekom-security/tpotce).
 
+For at kunne deployere en sensor hos kommunen, skal en offentlig tilgængelig maskine sættes op af kommunen. Denne maskine skal være baseret på [Ubuntu Server 24.04 LTS](https://ubuntu.com/download/server) og i øvrigt overholde nedenstående krav.
+
 ## Hardware
 T-Pot kan deployeres på både fysiske såvel som virtuelle maskiner.
 
